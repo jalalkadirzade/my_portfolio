@@ -3,10 +3,17 @@ kind: Ingress
 metadata:
   name: portfolio-ingress
   namespace: portfolio
+  annotations:
+    nginx.ingress.kubernetes.io/service-upstream: "true"
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
+  tls: 
+    - hosts: 
+        - jalalkadirzade.online
+      secretName: portfolio-tls    
   ingressClassName: nginx
   rules: 
-    - host: portfolio.local
+    - host: jalalkadirzade.online
       http:
         paths:
           - path: /

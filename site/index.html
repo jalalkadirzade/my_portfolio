@@ -348,21 +348,39 @@
     }
     html[data-theme="light"] .certBadge{background: rgba(2,6,23,.03);}
     .certMeta{margin-top:8px;line-height:1.6;color: var(--muted);}
-
-    .projectsGrid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-    .proj{grid-column:span 6;padding:16px;cursor:pointer}
-    @media (max-width:960px){.proj{grid-column:span 12}}
-    .proj h3{margin:0 0 8px;font-size:16px}
-    .proj p{margin:0;color: rgba(201,212,230,.76);line-height:1.55}
-    html[data-theme="light"] .proj p{color: rgba(15,23,42,.70);}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-    .tag{
-      font-size:12px;padding:5px 9px;border-radius:999px;
-      border:1px solid rgba(37,245,209,.20);
+    .credRow{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+    .credBtn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:9px 12px;border-radius:14px;border:1px solid var(--line);
       background: rgba(0,0,0,.08);
-      color: rgba(201,212,230,.85);
+      font-size:12px;cursor:pointer;
+      transition: .18s ease;
     }
-    html[data-theme="light"] .tag{background: rgba(2,6,23,.03); color: rgba(15,23,42,.72);}
+    html[data-theme="light"] .credBtn{background: rgba(2,6,23,.03);}
+    .credBtn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(124,255,107,.30);
+      box-shadow:0 0 22px rgba(124,255,107,.12);
+    }
+    .credBtn .dotMini{
+      width:9px;height:9px;border-radius:50%;
+      background: rgba(37,245,209,.90);
+      box-shadow:0 0 14px rgba(37,245,209,.22);
+    }
+
+    .gitCard{padding:16px}
+    .gitCard p{margin:0;color: rgba(201,212,230,.76);line-height:1.55}
+    html[data-theme="light"] .gitCard p{color: rgba(15,23,42,.70);}
+    .gitLink{
+      margin-top:12px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:12px 12px;border-radius:16px;border:1px solid var(--line);
+      background: rgba(0,0,0,.08);
+    }
+    html[data-theme="light"] .gitLink{background: rgba(2,6,23,.03);}
+    .gitLink .url{font-size:13px;word-break:break-all;color: rgba(201,212,230,.86)}
+    html[data-theme="light"] .gitLink .url{color: rgba(15,23,42,.75);}
+    .gitLink .actions{display:flex;gap:10px;flex-wrap:wrap}
 
     .labWrap{padding:16px;overflow:hidden}
     .diagram{
@@ -401,27 +419,6 @@
       background-size: 220px 2px;
     }
     @keyframes flow{0%{background-position:0 0}100%{background-position:220px 0}}
-
-    .timeline{position:relative;padding:16px}
-    .timeline:before{
-      content:"";position:absolute;left:18px;top:18px;bottom:18px;width:2px;
-      background: linear-gradient(180deg, rgba(37,245,209,.35), rgba(124,255,107,.18));
-    }
-    .titem{
-      position:relative;padding:12px 12px 12px 46px;margin:10px 0;
-      border-radius:16px;border:1px solid var(--line2);
-      background: rgba(0,0,0,.08);
-    }
-    html[data-theme="light"] .titem{background: rgba(2,6,23,.03);}
-    .titem:before{
-      content:"";position:absolute;left:12px;top:18px;width:12px;height:12px;border-radius:50%;
-      background: radial-gradient(circle at 30% 30%, var(--cy), rgba(37,245,209,.25));
-      box-shadow:0 0 16px rgba(37,245,209,.22);
-    }
-    .titem h4{margin:0 0 4px;font-size:14px}
-    .titem .meta{font-size:12px;margin-bottom:6px;color: var(--muted)}
-    .titem p{margin:0;font-size:13px;line-height:1.55;color: rgba(201,212,230,.78)}
-    html[data-theme="light"] .titem p{color: rgba(15,23,42,.68);}
 
     .contactSimple{padding:16px}
     .contactRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
@@ -670,7 +667,6 @@
             <a href="#certs" data-i18n="nav.certs">Certifications</a>
             <a href="#projects" data-i18n="nav.projects">Projects</a>
             <a href="#labs" data-i18n="nav.labs">Labs</a>
-            <a href="#timeline" data-i18n="nav.timeline">Timeline</a>
             <a href="#contact" data-i18n="nav.contact">Contact</a>
           </div>
 
@@ -711,7 +707,6 @@
 
           <div class="cta">
             <a class="btn primary" href="#projects"><span data-i18n="hero.ctaProjects">View Projects</span><span class="kbd">J</span></a>
-            <a class="btn" href="#" onclick="return false;"><span data-i18n="hero.ctaCv">Download CV</span><span class="kbd">K</span></a>
             <a class="btn" href="#contact"><span data-i18n="hero.ctaContact">Contact</span><span class="kbd">C</span></a>
           </div>
 
@@ -836,16 +831,14 @@
       <div class="card lift reveal skillsWrap">
         <div class="skillsFancy">
           <div class="skillChip"><b>Linux</b><span class="mini mono">systemd · logs</span></div>
-          <div class="skillChip"><b>Bash</b><span class="mini mono">automation</span></div>
           <div class="skillChip"><b>Git</b><span class="mini mono">workflow</span></div>
           <div class="skillChip"><b>Docker</b><span class="mini mono">images · runtime</span></div>
           <div class="skillChip"><b>Kubernetes</b><span class="mini mono">deploy · debug</span></div>
           <div class="skillChip"><b>Ansible</b><span class="mini mono">playbooks</span></div>
-          <div class="skillChip"><b>CI/CD</b><span class="mini mono">GitLab/Jenkins</span></div>
+          <div class="skillChip"><b>CI/CD</b><span class="mini mono">GitLab</span></div>
           <div class="skillChip"><b>Nginx</b><span class="mini mono">reverse proxy</span></div>
           <div class="skillChip"><b>Monitoring</b><span class="mini mono">logs · metrics</span></div>
           <div class="skillChip"><b>Networking</b><span class="mini mono">fundamentals</span></div>
-          <div class="skillChip"><b>Terraform</b><span class="mini mono">IaC</span></div>
           <div class="skillChip"><b>Security</b><span class="mini mono">SOC basics</span></div>
         </div>
 
@@ -872,6 +865,14 @@
           </div>
           <div class="certMeta mono" data-lang="en">Earned by passing the official Red Hat RHCSA exam.</div>
           <div class="certMeta mono" data-lang="az">Rəsmi Red Hat RHCSA imtahanını verərək əldə edilib.</div>
+          <div class="credRow">
+            <a class="credBtn mono" href="https://rhtapps.redhat.com/verify?certId=250-081-130" target="_blank" rel="noopener">
+              <span class="dotMini"></span><span>Credentials</span>
+            </a>
+            <button class="credBtn mono" type="button" data-copy="https://rhtapps.redhat.com/verify?certId=250-081-130">
+              <span class="dotMini"></span><span>Copy Link</span>
+            </button>
+          </div>
         </div>
 
         <div class="card certCard lift reveal">
@@ -881,6 +882,14 @@
           </div>
           <div class="certMeta mono" data-lang="en">RHCSA training completion certificate (course provider).</div>
           <div class="certMeta mono" data-lang="az">RHCSA təlimini bitirmə sertifikatı (kurs sertifikatı).</div>
+          <div class="credRow">
+            <a class="credBtn mono" href="https://credsverse.com/credentials/357e61e1-d26c-475a-93a2-f752f4a4ea80" target="_blank" rel="noopener">
+              <span class="dotMini"></span><span>Credentials</span>
+            </a>
+            <button class="credBtn mono" type="button" data-copy="https://credsverse.com/credentials/357e61e1-d26c-475a-93a2-f752f4a4ea80">
+              <span class="dotMini"></span><span>Copy Link</span>
+            </button>
+          </div>
         </div>
 
         <div class="card certCard lift reveal">
@@ -890,6 +899,31 @@
           </div>
           <div class="certMeta mono" data-lang="en">Linux fundamentals & administration learning track.</div>
           <div class="certMeta mono" data-lang="az">Linux fundamentals & administration learning track.</div>
+          <div class="credRow">
+            <a class="credBtn mono" href="https://credsverse.com/credentials/494f7512-4f5f-4c3c-9fc1-6e9958fe3f42" target="_blank" rel="noopener">
+              <span class="dotMini"></span><span>Credentials</span>
+            </a>
+            <button class="credBtn mono" type="button" data-copy="https://credsverse.com/credentials/494f7512-4f5f-4c3c-9fc1-6e9958fe3f42">
+              <span class="dotMini"></span><span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card certCard lift reveal">
+          <div class="certTop">
+            <h3>Technical Support Fundamentals</h3>
+            <span class="certBadge mono">Coursera</span>
+          </div>
+          <div class="certMeta mono" data-lang="en">Customer support basics, troubleshooting, and helpdesk fundamentals.</div>
+          <div class="certMeta mono" data-lang="az">Customer support basics, troubleshooting, and helpdesk fundamentals.</div>
+          <div class="credRow">
+            <a class="credBtn mono" href="https://www.coursera.org/account/accomplishments/verify/8L1CVL780RQP" target="_blank" rel="noopener">
+              <span class="dotMini"></span><span>Credentials</span>
+            </a>
+            <button class="credBtn mono" type="button" data-copy="https://www.coursera.org/account/accomplishments/verify/8L1CVL780RQP">
+              <span class="dotMini"></span><span>Copy Link</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -902,64 +936,19 @@
         <div class="hint mono" data-i18n="projects.hint">click a card → problem → solution → stack → results</div>
       </div>
 
-      <div class="projectsGrid">
-        <div class="card proj lift reveal"
-             data-title="CI/CD Pipeline: Build → Test → Deploy"
-             data-problem="Manual deployments were slow and error-prone, causing inconsistent releases."
-             data-solution="Built a repeatable CI/CD pipeline with caching, environment separation, and automated rollbacks."
-             data-stack="GitLab CI/Jenkins · Docker · Nginx · Linux"
-             data-results="Faster releases|Fewer incidents|Predictable deployments|Better visibility"
-             data-github="https://github.com/yourname/pipeline-project">
-          <h3>CI/CD Pipeline Automation</h3>
-          <p data-lang="en">Build/test/deploy pipeline with artifact handling, release tagging, and environment promotion.</p>
-          <p data-lang="az">Build/test/deploy pipeline with artifact handling, release tagging, and environment promotion.</p>
-          <div class="tags">
-            <span class="tag">CI/CD</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Pipelines</span>
-          </div>
-        </div>
+      <div class="card gitCard lift reveal">
+        <p data-lang="en">
+          All projects are available on my GitLab portfolio. Browse repositories, commits, and deployments there.
+        </p>
+        <p data-lang="az">
+          Bütün layihələrim GitLab portfoliomda var. Repo-lara, commit-lərə və layihə strukturuna oradan baxa bilərsiniz.
+        </p>
 
-        <div class="card proj lift reveal"
-             data-title="Kubernetes App Delivery"
-             data-problem="Scaling and recovery required manual intervention during traffic spikes."
-             data-solution="Deployed to Kubernetes with health checks, rolling updates, and service discovery."
-             data-stack="Kubernetes · Docker · Helm · Linux"
-             data-results="Self-healing workloads|Horizontal scaling|Stable rollouts|Simplified ops"
-             data-github="https://github.com/yourname/k8s-app">
-          <h3>Kubernetes Deployment Pack</h3>
-          <p data-lang="en">Deployments, Services, Namespaces, readiness/liveness, and controlled rollouts.</p>
-          <p data-lang="az">Deployments, Services, Namespaces, readiness/liveness, and controlled rollouts.</p>
-          <div class="tags">
-            <span class="tag">K8s</span><span class="tag">Helm</span><span class="tag">Docker</span><span class="tag">Resilience</span>
-          </div>
-        </div>
-
-        <div class="card proj lift reveal"
-             data-title="Infrastructure as Code (IaC) Bootstrap"
-             data-problem="Environments drifted over time; recreating infra took hours/days."
-             data-solution="Defined modular infrastructure as code and standardized provisioning."
-             data-stack="Terraform · Linux · Git"
-             data-results="Reproducible environments|Faster provisioning|Less drift|Cleaner reviews"
-             data-github="https://github.com/yourname/iac-terraform">
-          <h3>IaC Environment Provisioning</h3>
-          <p data-lang="en">Modules, variables, state workflow, and consistent infrastructure lifecycle.</p>
-          <p data-lang="az">Modules, variables, state workflow, and consistent infrastructure lifecycle.</p>
-          <div class="tags">
-            <span class="tag">IaC</span><span class="tag">Terraform</span><span class="tag">Git</span><span class="tag">Cloud-ready</span>
-          </div>
-        </div>
-
-        <div class="card proj lift reveal"
-             data-title="Ansible Configuration Management"
-             data-problem="Server setup was repetitive and documentation-heavy."
-             data-solution="Automated provisioning using playbooks, roles, and idempotent tasks."
-             data-stack="Ansible · Linux · systemd"
-             data-results="Consistent server builds|Faster onboarding|Reliable changes|Audit-friendly"
-             data-github="https://github.com/yourname/ansible-lab">
-          <h3>Ansible Server Automation</h3>
-          <p data-lang="en">Playbooks for packages, users, services, templates, handlers, and secrets workflow.</p>
-          <p data-lang="az">Playbooks for packages, users, services, templates, handlers, and secrets workflow.</p>
-          <div class="tags">
-            <span class="tag">Ansible</span><span class="tag">Linux</span><span class="tag">Automation</span><span class="tag">systemd</span>
+        <div class="gitLink mono">
+          <div class="url" id="gitUrl">https://gitlab.com/jalalkadirzade/my-portfolio#</div>
+          <div class="actions">
+            <a class="btn" href="https://gitlab.com/jalalkadirzade/my-portfolio#" target="_blank" rel="noopener">Open GitLab</a>
+            <button class="btn" type="button" id="copyGit">Copy Link</button>
           </div>
         </div>
       </div>
@@ -1000,52 +989,6 @@
     </div>
   </section>
 
-  <section id="timeline">
-    <div class="container">
-      <div class="sectionTitle reveal">
-        <h2 data-i18n="timeline.title">Timeline</h2>
-        <div class="hint mono" data-i18n="timeline.hint">learning · certs · experience</div>
-      </div>
-
-      <div class="card timeline lift reveal">
-        <div class="titem">
-          <h4 data-lang="en">Linux Foundations</h4>
-          <h4 data-lang="az">Linux Əsasları</h4>
-          <div class="meta mono" data-lang="en">Focus: system management, storage, networking</div>
-          <div class="meta mono" data-lang="az">Focus: system management, storage, networking</div>
-          <p data-lang="en">Built strong basics: users/groups, permissions, systemd, logs, storage, troubleshooting.</p>
-          <p data-lang="az">Built strong basics: users/groups, permissions, systemd, logs, storage, troubleshooting.</p>
-        </div>
-
-        <div class="titem">
-          <h4>RHCSA</h4>
-          <div class="meta mono" data-lang="en">Hands-on admin practice</div>
-          <div class="meta mono" data-lang="az">Hands-on admin practice</div>
-          <p data-lang="en">Lab-driven practice: services, automation habits, secure configs, repeatable tasks.</p>
-          <p data-lang="az">Lab-driven practice: services, automation habits, secure configs, repeatable tasks.</p>
-        </div>
-
-        <div class="titem">
-          <h4 data-lang="en">Kubernetes & DevOps Deepening</h4>
-          <h4 data-lang="az">Kubernetes və DevOps dərinləşdirmə</h4>
-          <div class="meta mono" data-lang="en">Deployments · Services · Namespaces · Debug</div>
-          <div class="meta mono" data-lang="az">Deployments · Services · Namespaces · Debug</div>
-          <p data-lang="en">Real scenarios: networking, scheduling, rollout strategy, cluster troubleshooting.</p>
-          <p data-lang="az">Real scenarios: networking, scheduling, rollout strategy, cluster troubleshooting.</p>
-        </div>
-
-        <div class="titem">
-          <h4 data-lang="en">Defensive Security (SOC direction)</h4>
-          <h4 data-lang="az">Defensive Security (SOC istiqaməti)</h4>
-          <div class="meta mono" data-lang="en">Fundamentals · monitoring mindset</div>
-          <div class="meta mono" data-lang="az">Fundamentals · monitoring mindset</div>
-          <p data-lang="en">Building secure, stable, automated systems with a defensive perspective.</p>
-          <p data-lang="az">Building secure, stable, automated systems with a defensive perspective.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="contact">
     <div class="container">
       <div class="sectionTitle reveal">
@@ -1066,15 +1009,15 @@
           <div class="out" style="margin-top:10px;" data-lang="az">Use the buttons below to copy or open links.</div>
 
           <div class="contactRow" style="margin-top:12px;">
-            <a class="contactPill" href="mailto:demo.email@example.com" id="emailLink">
+            <a class="contactPill" href="mailto:jalalkadirzade@gmail.com" id="emailLink">
               <span class="iconDot"></span>
-              <span class="mono">demo.email@example.com</span>
+              <span class="mono">jalalkadirzade@gmail.com</span>
               <span class="pill mono" style="padding:4px 8px;">email</span>
             </a>
 
-            <a class="contactPill" href="https://linkedin.com/in/demo-profile" target="_blank" rel="noopener" id="liLink">
+            <a class="contactPill" href="https://www.linkedin.com/in/jalalkadirov/" target="_blank" rel="noopener" id="liLink">
               <span class="iconDot" style="background: rgba(124,255,107,.90); box-shadow:0 0 14px rgba(124,255,107,.22);"></span>
-              <span class="mono">linkedin.com/in/demo-profile</span>
+              <span class="mono">linkedin.com/in/jalalkadirov</span>
               <span class="pill mono" style="padding:4px 8px;">LinkedIn</span>
             </a>
 
@@ -1097,7 +1040,7 @@
 
   <footer>
     <div class="container">
-      <div class="mono">© <span id="year"></span> Jalal Gadirov · built with HTML/CSS/JS · “ship → observe → improve”</div>
+      <div class="mono">© <span id="year"></span> Jalal Gadirov · “ship → observe → improve”</div>
     </div>
   </footer>
 
@@ -1167,26 +1110,24 @@
     const I18N = {
       en: {
         "nav.home":"Home","nav.about":"About","nav.skills":"Skills","nav.certs":"Certifications",
-        "nav.projects":"Projects","nav.labs":"Labs","nav.timeline":"Timeline","nav.contact":"Contact",
+        "nav.projects":"Projects","nav.labs":"Labs","nav.contact":"Contact",
         "hero.pill1":"Linux-first mindset","hero.pill2":"Automation & CI/CD",
-        "hero.title":"DevOps Engineer","hero.ctaProjects":"View Projects","hero.ctaCv":"Download CV","hero.ctaContact":"Contact",
+        "hero.title":"DevOps Engineer","hero.ctaProjects":"View Projects","hero.ctaContact":"Contact",
         "hero.mini.pipeline":"pipeline · build → test → deploy","hero.mini.health":"cluster health","hero.mini.logs":"logs · tail -f",
         "about.title":"About","about.hint":"focus: linux · automation · cloud-native · security",
         "skills.title":"Skills","skills.hint":"core stack · tools · operations",
         "certs.title":"Certifications","certs.hint":"verified learning · hands-on proof",
         "projects.title":"Projects","projects.hint":"click a card → problem → solution → stack → results",
         "labs.title":"Labs / Homelab","labs.hint":"animated architecture · practice-focused",
-        "timeline.title":"Timeline","timeline.hint":"learning · certs · experience",
         "contact.title":"Contact"
       },
       az: {
         "nav.home":"Əsas","nav.about":"Haqqımda","nav.skills":"Biliklər","nav.certs":"Sertifikatlar",
-        "nav.projects":"Layihələr","nav.labs":"Lab","nav.timeline":"Timeline","nav.contact":"Əlaqə",
+        "nav.projects":"Layihələr","nav.labs":"Lab","nav.contact":"Əlaqə",
         "hero.pill1":"Linux-first mindset",
         "hero.pill2":"Automation & CI/CD",
         "hero.title":"DevOps Engineer",
         "hero.ctaProjects":"View Projects",
-        "hero.ctaCv":"Download CV",
         "hero.ctaContact":"Contact",
         "hero.mini.pipeline":"pipeline · build → test → deploy",
         "hero.mini.health":"cluster health",
@@ -1201,8 +1142,6 @@
         "projects.hint":"click a card → problem → solution → stack → results",
         "labs.title":"Labs / Homelab",
         "labs.hint":"animated architecture · practice-focused",
-        "timeline.title":"Timeline",
-        "timeline.hint":"learning · certs · experience",
         "contact.title":"Contact"
       }
     };
@@ -1420,7 +1359,7 @@
     }, { threshold: 0.14 });
     $$(".reveal").forEach(el => io.observe(el));
 
-    const ids = ["home","about","skills","certs","projects","labs","timeline","contact"];
+    const ids = ["home","about","skills","certs","projects","labs","contact"];
     const navLinks = $$("#navlinks a");
     const ioNav = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1514,62 +1453,6 @@
       miniLogs.appendChild(div);
       while(miniLogs.children.length > 4) miniLogs.removeChild(miniLogs.firstElementChild);
     }, 1200);
-
-    const modalOverlay = $("#modalOverlay");
-    const mClose = $("#mClose");
-    const mTitle = $("#mTitle");
-    const mProblem = $("#mProblem");
-    const mSolution = $("#mSolution");
-    const mStack = $("#mStack");
-    const mResults = $("#mResults");
-    const mGithub = $("#mGithub");
-    const mCopy = $("#mCopy");
-    let currentRepo = "";
-
-    function openModal(data){
-      mTitle.textContent = data.title || "Project";
-      mProblem.textContent = data.problem || "";
-      mSolution.textContent = data.solution || "";
-      mStack.textContent = data.stack || "";
-      mResults.innerHTML = "";
-      (data.results || []).forEach(r => {
-        const li = document.createElement("li");
-        li.textContent = r;
-        mResults.appendChild(li);
-      });
-      currentRepo = data.github || "";
-      mGithub.href = currentRepo || "#";
-      modalOverlay.classList.add("open");
-      modalOverlay.setAttribute("aria-hidden","false");
-      document.body.style.overflow = "hidden";
-    }
-    function closeModal(){
-      modalOverlay.classList.remove("open");
-      modalOverlay.setAttribute("aria-hidden","true");
-      document.body.style.overflow = "";
-    }
-    $$(".proj").forEach(card => {
-      card.addEventListener("click", () => {
-        const data = {
-          title: card.dataset.title,
-          problem: card.dataset.problem,
-          solution: card.dataset.solution,
-          stack: card.dataset.stack,
-          results: (card.dataset.results || "").split("|").filter(Boolean),
-          github: card.dataset.github
-        };
-        openModal(data);
-      });
-    });
-    mClose.addEventListener("click", closeModal);
-    modalOverlay.addEventListener("click", (e) => { if(e.target === modalOverlay) closeModal(); });
-    document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeModal(); });
-    mCopy.addEventListener("click", () => { if(currentRepo) copyText(currentRepo); });
-
-    const demoEmail = "demo.email@example.com";
-    const demoLinkedIn = "https://linkedin.com/in/demo-profile";
-    $("#copyEmailBtn").addEventListener("click", () => copyText(demoEmail));
-    $("#copyLiBtn").addEventListener("click", () => copyText(demoLinkedIn));
 
     const floatBtn = $("#floatBtn");
     const floatPanel = $("#floatPanel");
@@ -1746,6 +1629,18 @@
     }
     window.addEventListener("resize", buildLines);
     setTimeout(buildLines, 120);
+
+    const gitUrl = "https://gitlab.com/jalalkadirzade/my-portfolio#";
+    $("#copyGit").addEventListener("click", () => copyText(gitUrl));
+
+    const email = "jalalkadirzade@gmail.com";
+    const linkedin = "https://www.linkedin.com/in/jalalkadirov/";
+    $("#copyEmailBtn").addEventListener("click", () => copyText(email));
+    $("#copyLiBtn").addEventListener("click", () => copyText(linkedin));
+
+    $$(".credBtn[data-copy]").forEach(btn=>{
+      btn.addEventListener("click", () => copyText(btn.getAttribute("data-copy")));
+    });
   </script>
 </body>
 </html>
